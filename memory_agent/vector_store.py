@@ -123,17 +123,17 @@ async def search_vectors(
         return []
 
     limit = max(1, min(limit, 10))
-    filters = {
-        "user_id": user_id,
-        "active": True,
-    }
+    conditions = [
+    {"user_id": {"$eq": user_id}},
+    {"active": {"$eq": True}},
+]
     if memory_type is not None:
-        filters["memory_type"] = memory_type
+     conditions.append({"memory_type": {"$eq": memory_type}})
 
     results = _collection.query(
         query_texts=[query],
         n_results=min(limit * 3, 20),
-        where=filters,
+        where={"$and": conditions},
         include=["documents", "metadatas", "distances"],
     )
 

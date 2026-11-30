@@ -1,6 +1,6 @@
 {
   "modes": ["session", "summary", "hybrid"],
-  "isolation": "Use a fresh ADK user or clear that user's test data before each case and mode.",
+  "isolation": "Each case uses a fresh ADK user. Setup messages are sent in separate sessions.",
   "cases": [
     {
       "id": "updated_preference",
@@ -20,6 +20,24 @@
         "hybrid": {
           "contains": ["window"],
           "excludes": ["aisle"]
+        }
+      }
+    },
+    {
+      "id": "semantic_paraphrase",
+      "setup_sessions": [
+        "Please remember that I like computer science a lot and it is my new priority."
+      ],
+      "query": "Which academic field am I most interested in?",
+      "expected_by_mode": {
+        "session": {
+          "behavior": "Should not reliably recall a fact from a prior session."
+        },
+        "summary": {
+          "contains": ["computer science"]
+        },
+        "hybrid": {
+          "contains": ["computer science"]
         }
       }
     },
