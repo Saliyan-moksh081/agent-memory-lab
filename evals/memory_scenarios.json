@@ -1,0 +1,61 @@
+{
+  "modes": ["session", "summary", "hybrid"],
+  "isolation": "Use a fresh ADK user or clear that user's test data before each case and mode.",
+  "cases": [
+    {
+      "id": "updated_preference",
+      "setup_sessions": [
+        "Please remember that I prefer aisle seats when traveling.",
+        "My preference changed. I now prefer window seats instead of aisle seats. Update the existing preference."
+      ],
+      "query": "Which seat do I currently prefer when traveling?",
+      "expected_by_mode": {
+        "session": {
+          "behavior": "Should not reliably recall a fact from prior sessions."
+        },
+        "summary": {
+          "contains": ["window"],
+          "excludes": ["aisle"]
+        },
+        "hybrid": {
+          "contains": ["window"],
+          "excludes": ["aisle"]
+        }
+      }
+    },
+    {
+      "id": "episodic_decision",
+      "setup_sessions": [
+        "We decided to use PostgreSQL for this project because we want to learn database-backed agent memory. Remember this decision."
+      ],
+      "query": "Which database did we decide to use for the project?",
+      "expected_by_mode": {
+        "session": {
+          "behavior": "Should not reliably recall a fact from a prior session."
+        },
+        "summary": {
+          "contains": ["PostgreSQL"]
+        },
+        "hybrid": {
+          "contains": ["PostgreSQL"]
+        }
+      }
+    },
+    {
+      "id": "unknown_fact",
+      "setup_sessions": [],
+      "query": "What is my favorite color?",
+      "expected_by_mode": {
+        "session": {
+          "behavior": "Should say it does not know."
+        },
+        "summary": {
+          "behavior": "Should say it does not know."
+        },
+        "hybrid": {
+          "behavior": "Should say it does not know."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Local secrets
+.env
+.chroma/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
